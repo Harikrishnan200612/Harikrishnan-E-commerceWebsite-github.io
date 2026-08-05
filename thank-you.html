@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | LUXE MARKET</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="thank-you-page">
+        <section class="thank-you-card">
+            <div class="success-ring">✓</div>
+            <h1>Thank you for your order</h1>
+            <p>Your premium purchase is confirmed. We have sent a confirmation to your email with your invoice and delivery details.</p>
+            <div class="order-pills">
+                <span class="order-pill" id="orderIdPill">Order ID: -</span>
+                <span class="order-pill" id="totalPill">Total: $0.00</span>
+                <span class="order-pill" id="deliveryPill">Delivery: -</span>
+            </div>
+            <div class="invoice-box">
+                <h3>Invoice Preview</h3>
+                <ul id="invoiceList"></ul>
+            </div>
+            <a href="index.html.html" class="place-order-btn" style="max-width: 240px; margin: 0 auto; text-decoration: none;">Continue Shopping</a>
+        </section>
+    </main>
+
+    <script>
+        const order = JSON.parse(localStorage.getItem('luxeLastOrder') || 'null');
+        const orderIdPill = document.getElementById('orderIdPill');
+        const totalPill = document.getElementById('totalPill');
+        const deliveryPill = document.getElementById('deliveryPill');
+        const invoiceList = document.getElementById('invoiceList');
+
+        if (order) {
+            orderIdPill.textContent = `Order ID: ${order.id}`;
+            totalPill.textContent = `Total: $${order.total.toFixed(2)}`;
+            deliveryPill.textContent = `Delivery: ${order.delivery}`;
+            invoiceList.innerHTML = order.items.map(item => `<li>${item.name} × ${item.quantity} — $${(item.price * item.quantity).toFixed(2)}</li>`).join('');
+        } else {
+            invoiceList.innerHTML = '<li>No invoice data found.</li>';
+        }
+    </script>
+</body>
+</html>
